@@ -17,3 +17,18 @@ repos:
     hooks:
       - id: detect-secrets
         args: ["--baseline", ".secrets.baseline"]
+
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.110.0
+    hooks:
+      - id: terraform_fmt
+      - id: terraform_validate
+      - id: terraform_providers_lock
+        args: ["--args=-platform=linux_amd64"]
+      - id: terraform_tflint
+        args: ["--args=--config=__GIT_WORKING_DIR__/.tflint.hcl"]
+      - id: terraform_trivy
+        args: ["--args=--severity=HIGH,CRITICAL"]
+      - id: terraform_checkov
+        args: ["--args=--quiet", "--args=--compact"]
+      - id: terraform_docs
